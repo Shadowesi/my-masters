@@ -1,0 +1,2392 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Master Mukachevo | Кузовний ремонт і фарбування авто</title>
+  <meta name="description" content="Кузовний центр My Master у Мукачеві: фарбування, рихтування, полірування, ремонт авто з США, діагностика перед купівлею та AI-консультант для швидкої заявки." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #e8192c;
+      --red-dark: #b9101d;
+      --ink: #111111;
+      --ink-2: #181818;
+      --ink-3: #222222;
+      --line: rgba(255,255,255,.1);
+      --soft: #b8b8b8;
+      --white: #ffffff;
+      --green: #1aa667;
+      --gold: #d9a23a;
+      --shadow: 0 22px 60px rgba(0,0,0,.45);
+      --max: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--white);
+      font-family: Montserrat, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body.chat-locked {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: #090909;
+      border-bottom: 1px solid var(--line);
+      color: var(--soft);
+      font-size: 12px;
+    }
+
+    .topbar-inner,
+    .nav-inner,
+    .section-inner {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar-inner {
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .topbar-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      white-space: nowrap;
+    }
+
+    .topbar a:hover {
+      color: var(--white);
+    }
+
+    .nav {
+      position: fixed;
+      top: 36px;
+      left: 0;
+      right: 0;
+      z-index: 39;
+      background: rgba(17,17,17,.95);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-inner {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 150px;
+    }
+
+    .brand-name {
+      font-size: 24px;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .brand-name span {
+      color: var(--red);
+    }
+
+    .brand-sub {
+      color: var(--soft);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      color: var(--soft);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .phone-btn,
+    .ghost-btn,
+    .red-btn,
+    .dark-btn {
+      min-height: 44px;
+      border: 2px solid transparent;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 18px;
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+
+    .phone-btn {
+      border-color: var(--red);
+    }
+
+    .phone-btn:hover,
+    .red-btn:hover {
+      background: var(--red-dark);
+      border-color: var(--red-dark);
+      transform: translateY(-1px);
+    }
+
+    .red-btn {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    .ghost-btn {
+      border-color: rgba(255,255,255,.28);
+      background: transparent;
+    }
+
+    .ghost-btn:hover {
+      border-color: var(--white);
+      transform: translateY(-1px);
+    }
+
+    .dark-btn {
+      background: #232323;
+      border-color: #303030;
+    }
+
+    .dark-btn:hover {
+      background: #2a2a2a;
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      min-height: 94vh;
+      display: grid;
+      align-items: center;
+      padding: 150px 0 70px;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.82) 46%, rgba(0,0,0,.5) 100%),
+        url("https://static.tildacdn.one/tild3766-6365-4439-b862-663334353738/1231312.png") center / cover no-repeat,
+        #101010;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 90px;
+      background: linear-gradient(180deg, transparent, var(--ink));
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 44px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 14px;
+      background: var(--red);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      max-width: 780px;
+      margin: 0;
+      font-size: 66px;
+      line-height: .98;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    h1 span {
+      color: var(--red);
+    }
+
+    .hero-copy {
+      max-width: 620px;
+      margin: 24px 0 34px;
+      color: #dedede;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: 620px;
+      border-top: 1px solid var(--line);
+      padding-top: 28px;
+      gap: 24px;
+    }
+
+    .stat-value {
+      color: var(--red);
+      font-size: 34px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .stat-label {
+      color: var(--soft);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+
+    .lead-panel {
+      background: rgba(22,22,22,.92);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .lead-panel h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .lead-panel p {
+      margin: 0 0 18px;
+      color: var(--soft);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .mini-list {
+      display: grid;
+      gap: 10px;
+      margin: 0 0 20px;
+      padding: 0;
+      list-style: none;
+      color: #e7e7e7;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .mini-list li {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 8px;
+    }
+
+    .mini-list li::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
+      margin-bottom: 38px;
+    }
+
+    .section-kicker {
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      margin: 0;
+      max-width: 640px;
+      font-size: 42px;
+      line-height: 1.08;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .section-text {
+      max-width: 430px;
+      color: var(--soft);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .services {
+      background: var(--ink);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--line);
+      background: var(--line);
+      gap: 1px;
+    }
+
+    .service-card {
+      position: relative;
+      min-height: 230px;
+      padding: 28px;
+      background: var(--ink-2);
+      border: 0;
+      color: var(--white);
+      text-align: left;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 0;
+      background: var(--red);
+      transition: height .25s ease;
+    }
+
+    .service-card:hover::before {
+      height: 100%;
+    }
+
+    .service-card:hover {
+      background: #202020;
+    }
+
+    .service-index {
+      color: rgba(232,25,44,.52);
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 18px;
+    }
+
+    .service-card h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      line-height: 1.32;
+      text-transform: uppercase;
+    }
+
+    .service-card p {
+      margin: 0 0 22px;
+      color: var(--soft);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .service-link {
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .shop {
+      background: #0d0d0d;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      background: var(--ink-2);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 22px;
+      display: flex;
+      min-height: 260px;
+      flex-direction: column;
+    }
+
+    .product-media {
+      height: 86px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      background:
+        radial-gradient(circle at 25% 25%, rgba(255,255,255,.2), transparent 20%),
+        linear-gradient(135deg, #353535 0%, #181818 55%, #3a0b10 100%);
+      border: 1px solid rgba(255,255,255,.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-media::after {
+      content: "";
+      position: absolute;
+      width: 78px;
+      height: 78px;
+      right: 20px;
+      top: 18px;
+      border: 10px solid rgba(232,25,44,.75);
+      transform: rotate(15deg);
+    }
+
+    .product-card h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      text-transform: uppercase;
+      line-height: 1.35;
+    }
+
+    .product-card p {
+      margin: 0 0 18px;
+      color: var(--soft);
+      font-size: 13px;
+      line-height: 1.58;
+      flex: 1;
+    }
+
+    .price {
+      color: var(--gold);
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    .why {
+      background:
+        linear-gradient(135deg, rgba(232,25,44,.12), transparent 35%),
+        var(--ink);
+    }
+
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .adv-card {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 24px;
+      background: rgba(255,255,255,.02);
+    }
+
+    .adv-card strong {
+      display: block;
+      color: var(--red);
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .adv-card h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      text-transform: uppercase;
+      line-height: 1.35;
+    }
+
+    .adv-card p {
+      margin: 0;
+      color: var(--soft);
+      font-size: 13px;
+      line-height: 1.58;
+    }
+
+    .photo-cta {
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.85), rgba(0,0,0,.5)),
+        url("https://static.tildacdn.one/tild3763-3734-4637-b235-343033323864/DSC06988.jpg") center / cover no-repeat,
+        #101010;
+      padding: 86px 0;
+    }
+
+    .photo-box {
+      width: min(760px, 100%);
+    }
+
+    .photo-box h2 {
+      margin: 0 0 18px;
+      font-size: 42px;
+      line-height: 1.08;
+      text-transform: uppercase;
+    }
+
+    .photo-box p {
+      max-width: 590px;
+      color: #e4e4e4;
+      font-size: 16px;
+      line-height: 1.75;
+      margin: 0 0 28px;
+    }
+
+    .reviews {
+      background: #0d0d0d;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .review-card {
+      background: var(--ink-2);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 22px;
+    }
+
+    .stars {
+      color: var(--gold);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .review-card p {
+      color: #d8d8d8;
+      font-size: 13px;
+      line-height: 1.65;
+      margin: 0 0 16px;
+    }
+
+    .review-card strong {
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .contacts {
+      background: var(--ink);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 380px;
+      gap: 50px;
+      align-items: start;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 18px;
+      margin-top: 34px;
+    }
+
+    .contact-item {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 16px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 18px;
+    }
+
+    .contact-label {
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .contact-value {
+      color: #eeeeee;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .contact-form {
+      background: var(--ink-2);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 24px;
+    }
+
+    .contact-form h3 {
+      margin: 0 0 16px;
+      font-size: 20px;
+      text-transform: uppercase;
+    }
+
+    .field {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid #333;
+      border-radius: 4px;
+      background: #0e0e0e;
+      color: var(--white);
+      padding: 12px 13px;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    textarea.field {
+      resize: vertical;
+      min-height: 96px;
+    }
+
+    .field:focus {
+      border-color: var(--red);
+    }
+
+    .form-note {
+      color: var(--soft);
+      font-size: 12px;
+      line-height: 1.55;
+      margin-top: 12px;
+    }
+
+    footer {
+      background: #080808;
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      color: var(--soft);
+      font-size: 12px;
+    }
+
+    .footer-inner {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .chat-fab {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 70;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 0;
+      color: var(--white);
+      background: var(--red);
+      box-shadow: 0 18px 38px rgba(232,25,44,.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .2s ease;
+    }
+
+    .chat-fab:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .chat-fab svg {
+      width: 30px;
+      height: 30px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .chat-badge {
+      position: fixed;
+      right: 96px;
+      bottom: 34px;
+      z-index: 69;
+      background: #202020;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      box-shadow: var(--shadow);
+      color: var(--white);
+      padding: 10px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      max-width: 230px;
+    }
+
+    .chat-window {
+      position: fixed;
+      right: 22px;
+      bottom: 104px;
+      z-index: 71;
+      width: min(430px, calc(100% - 32px));
+      height: min(660px, calc(100vh - 132px));
+      background: #121212;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      display: none;
+      overflow: hidden;
+    }
+
+    .chat-window.open {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .chat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px;
+      background: #1a1a1a;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .agent {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .agent-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 900;
+      flex: 0 0 auto;
+    }
+
+    .agent h3 {
+      margin: 0;
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+
+    .agent p {
+      margin: 3px 0 0;
+      color: var(--soft);
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-close {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: transparent;
+      color: var(--white);
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .chat-messages {
+      overflow-y: auto;
+      padding: 16px;
+      background:
+        linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+        #101010;
+      background-size: 100% 32px;
+    }
+
+    .msg {
+      display: flex;
+      margin-bottom: 12px;
+    }
+
+    .msg.user {
+      justify-content: flex-end;
+    }
+
+    .bubble {
+      max-width: 86%;
+      border-radius: 7px;
+      padding: 11px 13px;
+      color: #f6f6f6;
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .bot .bubble {
+      background: #242424;
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .user .bubble {
+      background: var(--red);
+    }
+
+    .quick-replies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0 16px 12px;
+      background: #101010;
+    }
+
+    .quick-replies button {
+      min-height: 34px;
+      border: 1px solid rgba(232,25,44,.5);
+      border-radius: 999px;
+      background: rgba(232,25,44,.1);
+      color: #fff;
+      padding: 0 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .chat-input {
+      border-top: 1px solid var(--line);
+      padding: 12px;
+      background: #151515;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 8px;
+      align-items: end;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 4px;
+      border: 1px solid #333;
+      background: #222;
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn svg {
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .chat-input textarea {
+      width: 100%;
+      min-height: 42px;
+      max-height: 112px;
+      resize: none;
+      border: 1px solid #333;
+      border-radius: 4px;
+      background: #0d0d0d;
+      color: var(--white);
+      padding: 11px 12px;
+      outline: none;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .chat-input textarea:focus {
+      border-color: var(--red);
+    }
+
+    .lead-card {
+      display: grid;
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    .lead-card input {
+      width: 100%;
+      min-height: 40px;
+      border: 1px solid #373737;
+      border-radius: 4px;
+      background: #121212;
+      color: #fff;
+      padding: 9px 10px;
+      outline: none;
+    }
+
+    .lead-card button {
+      min-height: 40px;
+      border: 0;
+      border-radius: 4px;
+      color: #fff;
+      background: var(--red);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .doc-card {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .doc-card textarea {
+      width: 100%;
+      min-height: 120px;
+      border: 1px solid #373737;
+      border-radius: 4px;
+      background: #121212;
+      color: #fff;
+      padding: 10px;
+      outline: none;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .doc-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .doc-actions button {
+      min-height: 38px;
+      border: 0;
+      border-radius: 4px;
+      color: #fff;
+      background: #2b2b2b;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .doc-actions button:first-child {
+      background: var(--red);
+    }
+
+    .video-card {
+      display: grid;
+      gap: 7px;
+      margin-top: 10px;
+      padding: 11px;
+      border: 1px solid rgba(232,25,44,.42);
+      border-radius: 4px;
+      background: #151515;
+    }
+
+    .video-card small {
+      color: var(--red);
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+    }
+
+    .video-card strong {
+      color: #fff;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .video-card p {
+      margin: 0;
+      color: #cfcfcf;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .video-frame {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 4px;
+      background: #050505;
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-open-btn {
+      min-height: 36px;
+      border: 0;
+      border-radius: 4px;
+      background: var(--red);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .video-modal {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      display: none;
+      grid-template-rows: auto 1fr;
+      gap: 14px;
+      padding: 16px;
+      background: rgba(10,10,10,.97);
+    }
+
+    .video-modal.open {
+      display: grid;
+    }
+
+    .video-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .video-modal-head strong {
+      color: #fff;
+      font-size: 13px;
+      line-height: 1.3;
+    }
+
+    .video-modal-head button {
+      width: 38px;
+      height: 38px;
+      border: 1px solid #333;
+      border-radius: 4px;
+      background: #1b1b1b;
+      color: #fff;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .video-modal-body {
+      display: flex;
+      align-items: center;
+    }
+
+    .video-preview {
+      background: #050505;
+    }
+
+    .typing {
+      display: inline-flex;
+      gap: 5px;
+      align-items: center;
+      padding: 6px 2px;
+    }
+
+    .typing span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #bdbdbd;
+      animation: blink 1s infinite ease-in-out;
+    }
+
+    .typing span:nth-child(2) {
+      animation-delay: .14s;
+    }
+
+    .typing span:nth-child(3) {
+      animation-delay: .28s;
+    }
+
+    .photo-preview {
+      width: 190px;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    @keyframes blink {
+      0%, 80%, 100% { opacity: .28; transform: translateY(0); }
+      40% { opacity: 1; transform: translateY(-2px); }
+    }
+
+    @media (max-width: 1060px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .lead-panel {
+        max-width: 520px;
+      }
+
+      .service-grid,
+      .product-grid,
+      .adv-grid,
+      .review-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        display: none;
+      }
+
+      .nav {
+        top: 0;
+      }
+
+      .topbar-inner,
+      .nav-inner,
+      .section-inner,
+      .hero-inner,
+      .footer-inner {
+        width: min(100% - 28px, var(--max));
+      }
+
+      .nav-inner {
+        min-height: 66px;
+      }
+
+      .brand-name {
+        font-size: 20px;
+      }
+
+      .nav-actions .phone-btn {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 112px 0 52px;
+      }
+
+      h1 {
+        font-size: 42px;
+      }
+
+      .hero-copy {
+        font-size: 15px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      section {
+        padding: 58px 0;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-title,
+      .photo-box h2 {
+        font-size: 30px;
+      }
+
+      .service-grid,
+      .product-grid,
+      .adv-grid,
+      .review-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .chat-window {
+        right: 12px;
+        bottom: 92px;
+        width: calc(100% - 24px);
+        height: calc(100vh - 108px);
+      }
+
+      .chat-fab {
+        right: 16px;
+        bottom: 16px;
+        width: 60px;
+        height: 60px;
+      }
+
+      .chat-badge {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div>м. Мукачево, вул. Крилова 103</div>
+      <div class="topbar-links">
+        <a href="tel:+380990951787">+38 099 095 1787</a>
+        <span>Пн-Пт 09:00-17:00 · Сб 09:00-14:00</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="My Master головна">
+        <span class="brand-name">My <span>Master</span></span>
+        <span class="brand-sub">Кузовний центр</span>
+      </a>
+      <nav class="nav-links" aria-label="Головна навігація">
+        <a href="#services">Послуги</a>
+        <a href="#shop">Пакети</a>
+        <a href="#why">Переваги</a>
+        <a href="#reviews">Відгуки</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="phone-btn" href="tel:+380990951787">Подзвонити</a>
+        <button class="red-btn" type="button" data-open-chat>AI агент</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <span class="eyebrow">Мукачево · кузовні роботи</span>
+          <h1>Кузовний ремонт з гарантією <span>3 роки</span></h1>
+          <p class="hero-copy">Фарбування, рихтування, полірування, ремонт авто з США та діагностика перед купівлею. Надішліть фото пошкодження або напишіть AI-агенту, і він підбере послугу та сформує заявку майстру.</p>
+          <div class="hero-actions">
+            <button class="red-btn" type="button" data-open-chat data-service="Фарбування та рихтування авто">Підібрати послугу</button>
+            <a class="ghost-btn" href="#shop">Дивитись пакети</a>
+          </div>
+          <div class="stats" aria-label="Показники сервісу">
+            <div>
+              <div class="stat-value">4.9</div>
+              <div class="stat-label">оцінка клієнтів</div>
+            </div>
+            <div>
+              <div class="stat-value">10+</div>
+              <div class="stat-label">років досвіду майстрів</div>
+            </div>
+            <div>
+              <div class="stat-value">2020</div>
+              <div class="stat-label">краще СТО з кузовного ремонту</div>
+            </div>
+          </div>
+        </div>
+        <aside class="lead-panel" aria-label="Швидка консультація">
+          <h2>Швидка оцінка за фото</h2>
+          <p>AI-агент поставить правильні питання, підкаже орієнтовний обсяг робіт і допоможе залишити заявку.</p>
+          <ul class="mini-list">
+            <li>Пояснює різницю між фарбуванням, PDR та поліруванням</li>
+            <li>Не називає ціну без майстра, а збирає дані для точної оцінки</li>
+            <li>Перекидає заявку у дзвінок або WhatsApp майстру</li>
+          </ul>
+          <button class="red-btn" type="button" data-open-chat>Відкрити AI-агента</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services" class="services">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Наші послуги</div>
+            <h2 class="section-title">Ремонт, підготовка і догляд за авто</h2>
+          </div>
+          <p class="section-text">Картки відкривають AI-агента з готовим запитом. Клієнт не губиться і швидше доходить до заявки.</p>
+        </div>
+
+        <div class="service-grid">
+          <button class="service-card" type="button" data-open-chat data-service="Фарбування та рихтування авто">
+            <div class="service-index">01</div>
+            <h3>Фарбування + рихтування</h3>
+            <p>Локальні та комплексні роботи після ДТП, підбір кольору, підготовка деталей, лакофарбове покриття.</p>
+            <span class="service-link">Запитати AI →</span>
+          </button>
+          <button class="service-card" type="button" data-open-chat data-service="Видалення вмятин без фарбування PDR">
+            <div class="service-index">02</div>
+            <h3>Видалення вмятин PDR</h3>
+            <p>Коли лак цілий, вмятину можна прибрати без фарбування. Агент допоможе зрозуміти, чи підходить ваш випадок.</p>
+            <span class="service-link">Запитати AI →</span>
+          </button>
+          <button class="service-card" type="button" data-open-chat data-service="Полірування авто та нанесення рідкого скла">
+            <div class="service-index">03</div>
+            <h3>Полірування + рідке скло</h3>
+            <p>Відновлення блиску, дрібних подряпин, захист кузова та підготовка авто до продажу.</p>
+            <span class="service-link">Запитати AI →</span>
+          </button>
+          <button class="service-card" type="button" data-open-chat data-service="Діагностика авто перед купівлею">
+            <div class="service-index">04</div>
+            <h3>Діагностика перед купівлею</h3>
+            <p>Огляд кузова, товщиномір, сліди ремонту, приховані пошкодження і чесний висновок перед угодою.</p>
+            <span class="service-link">Запитати AI →</span>
+          </button>
+          <button class="service-card" type="button" data-open-chat data-service="Ремонт авто з США під ключ">
+            <div class="service-index">05</div>
+            <h3>Ремонт авто з США</h3>
+            <p>План ремонту, кузовні роботи, фарбування, підбір деталей і підготовка автомобіля до експлуатації.</p>
+            <span class="service-link">Запитати AI →</span>
+          </button>
+          <button class="service-card" type="button" data-open-chat data-service="Передпродажна підготовка авто">
+            <div class="service-index">06</div>
+            <h3>Передпродажна підготовка</h3>
+            <p>Косметичні роботи, полірування, дрібний ремонт і візуальна підготовка, щоб авто продавалось швидше.</p>
+            <span class="service-link">Запитати AI →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="shop" class="shop">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Пакети для продажу</div>
+            <h2 class="section-title">Готові пропозиції, які легко замовити</h2>
+          </div>
+          <p class="section-text">Вартість не рахується автоматично. Агент збирає інформацію, а фінальну оцінку підтверджує майстер після фото або огляду.</p>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-media" aria-hidden="true"></div>
+            <h3>Локальне фарбування</h3>
+            <p>Для бампера, крила, дверей або окремої деталі з підбором кольору.</p>
+            <div class="price">Оцінка після огляду</div>
+            <button class="dark-btn" type="button" data-open-chat data-service="Хочу замовити локальне фарбування деталі">Замовити</button>
+          </article>
+          <article class="product-card">
+            <div class="product-media" aria-hidden="true"></div>
+            <h3>PDR без фарбування</h3>
+            <p>Підходить для вмятин без пошкодження лаку. Оцінка краще працює по фото.</p>
+            <div class="price">Оцінка після огляду</div>
+            <button class="dark-btn" type="button" data-open-chat data-service="Хочу оцінити PDR без фарбування">Замовити</button>
+          </article>
+          <article class="product-card">
+            <div class="product-media" aria-hidden="true"></div>
+            <h3>Полірування кузова</h3>
+            <p>Глибина блиску, менше дрібних подряпин і кращий вигляд перед продажем.</p>
+            <div class="price">Оцінка після огляду</div>
+            <button class="dark-btn" type="button" data-open-chat data-service="Хочу замовити полірування кузова">Замовити</button>
+          </article>
+          <article class="product-card">
+            <div class="product-media" aria-hidden="true"></div>
+            <h3>Огляд перед купівлею</h3>
+            <p>Перевірка кузова, слідів ремонту, геометрії та ризиків перед покупкою.</p>
+            <div class="price">Оцінка після огляду</div>
+            <button class="dark-btn" type="button" data-open-chat data-service="Потрібна діагностика авто перед купівлею">Замовити</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="why" class="why">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Переваги</div>
+            <h2 class="section-title">Чому клієнти обирають My Master</h2>
+          </div>
+        </div>
+        <div class="adv-grid">
+          <article class="adv-card">
+            <strong>01</strong>
+            <h3>Офіційна гарантія</h3>
+            <p>Гарантія на виконані кузовні роботи та лакофарбове покриття до 3 років.</p>
+          </article>
+          <article class="adv-card">
+            <strong>02</strong>
+            <h3>Професійне обладнання</h3>
+            <p>Фарбувальна камера, стапель, інструменти для рихтування та полірування.</p>
+          </article>
+          <article class="adv-card">
+            <strong>03</strong>
+            <h3>Досвідчені майстри</h3>
+            <p>Команда профільних спеціалістів, яка працює зі складними ДТП та авто з США.</p>
+          </article>
+          <article class="adv-card">
+            <strong>04</strong>
+            <h3>Заявка за 1 хвилину</h3>
+            <p>AI-агент збирає дані, підказує послугу і готує звернення майстру.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="photo-cta">
+      <div class="section-inner">
+        <div class="photo-box">
+          <div class="section-kicker">Онлайн оцінка</div>
+          <h2>Ваше авто має кузовні пошкодження?</h2>
+          <p>Відкрийте AI-агента, опишіть ситуацію або додайте фото. Він збере потрібні питання для майстра і допоможе записатися на консультацію.</p>
+          <button class="red-btn" type="button" data-open-chat data-service="Хочу оцінити кузовне пошкодження по фото">Оцінити пошкодження</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="reviews">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Відгуки</div>
+            <h2 class="section-title">Соціальний доказ для продажу</h2>
+          </div>
+        </div>
+        <div class="review-grid">
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>Звернулись після ДТП, отримали оцінку, записались на сервіс і результат вийшов дуже акуратний.</p>
+            <strong>Андрій · 4.9</strong>
+          </article>
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>Пояснили роботи простими словами, допомогли прийняти рішення і зробили все в термін.</p>
+            <strong>Тетяна · 4.9</strong>
+          </article>
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>Робив дві машини. Узгоджують етапи, уважно ставляться до деталей і прихованих нюансів.</p>
+            <strong>Олексій · 4.9</strong>
+          </article>
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>Зручно, що можна швидко домовитися, отримати консультацію і залишити авто на сервісі.</p>
+            <strong>Іван · 4.9</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts" class="contacts">
+      <div class="section-inner">
+        <div class="contact-grid">
+          <div>
+            <div class="section-kicker">Контакти</div>
+            <h2 class="section-title">Запис на ремонт у Мукачеві</h2>
+            <div class="contact-list">
+              <div class="contact-item">
+                <div class="contact-label">Адреса</div>
+                <div class="contact-value">м. Мукачево, вул. Крилова 103</div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-label">Телефон</div>
+                <div class="contact-value"><a href="tel:+380990951787">+38 099 095 1787</a><br><a href="tel:+380987033779">+38 098 703 3779</a></div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-label">Email</div>
+                <div class="contact-value"><a href="mailto:mymaster.myk@gmail.com">mymaster.myk@gmail.com</a></div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-label">Графік</div>
+                <div class="contact-value">Пн-Пт 09:00-17:00, Сб 09:00-14:00, Нд вихідний</div>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="page-form">
+            <h3>Залишити заявку</h3>
+            <input class="field" id="page-name" name="name" type="text" autocomplete="name" placeholder="Ваше ім'я" required>
+            <input class="field" id="page-phone" name="phone" type="tel" autocomplete="tel" placeholder="Телефон" required>
+            <textarea class="field" id="page-message" name="message" placeholder="Що потрібно зробити з авто?"></textarea>
+            <button class="red-btn" type="submit">Сформувати заявку</button>
+            <div class="form-note" id="page-form-note">Після відправки сайт підготує повідомлення для WhatsApp або дзвінка. HTML працює без серверу.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© 2026 My Master demo site. Зроблено як статичний HTML для браузера.</div>
+      <div><a href="https://mymastermyk.com.ua/" target="_blank" rel="noopener noreferrer">Офіційний сайт My Master</a></div>
+    </div>
+  </footer>
+
+  <button class="chat-fab" type="button" data-open-chat aria-label="Відкрити AI-агента">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M21 12a8.5 8.5 0 0 1-9 8.5 9.5 9.5 0 0 1-3.7-.75L3 21l1.35-4.7A8.2 8.2 0 0 1 3 12a8.5 8.5 0 0 1 18 0Z"></path>
+      <path d="M8 11h8M8 15h5"></path>
+    </svg>
+  </button>
+  <div class="chat-badge" id="chat-badge">AI агент допоможе з фарбуванням</div>
+
+  <section class="chat-window" id="chat-window" aria-label="AI агент My Master" aria-hidden="true">
+    <div class="chat-head">
+      <div class="agent">
+        <div class="agent-mark">AI</div>
+        <div>
+          <h3>Максим · My Master</h3>
+          <p>Питання, заявка, запис до майстра</p>
+        </div>
+      </div>
+      <button class="chat-close" type="button" id="chat-close" aria-label="Закрити чат">×</button>
+    </div>
+    <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+    <div class="quick-replies" id="quick-replies"></div>
+    <div class="video-modal" id="video-modal" aria-hidden="true">
+      <div class="video-modal-head">
+        <strong id="video-modal-title">Відео</strong>
+        <button class="video-modal-close" type="button" id="video-modal-close" aria-label="Закрити відео">×</button>
+      </div>
+      <div class="video-modal-body">
+        <div class="video-frame">
+          <iframe id="video-modal-frame" title="Відео по темі" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="chat-input">
+      <button class="icon-btn" type="button" id="photo-button" title="Додати фото або відео">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+          <path d="M8 5l1.5-2h5L16 5M8 14l2.2-2.4a1 1 0 0 1 1.5 0l1.3 1.5 1-1a1 1 0 0 1 1.5.1L18 15"></path>
+          <circle cx="17" cy="9" r="1"></circle>
+        </svg>
+      </button>
+      <textarea id="chat-text" rows="1" placeholder="Напишіть, наприклад: треба покраска бампера"></textarea>
+      <button class="icon-btn" type="button" id="send-button" title="Надіслати">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M22 2 11 13"></path>
+          <path d="m22 2-7 20-4-9-9-4 20-7Z"></path>
+        </svg>
+      </button>
+      <input id="photo-input" type="file" accept="image/*,video/*" hidden>
+    </div>
+  </section>
+
+  <script>
+    const business = {
+      phone: "+380990951787",
+      phoneLabel: "+38 099 095 1787",
+      whatsapp: "380990951787"
+    };
+
+    const chatWindow = document.getElementById("chat-window");
+    const chatMessages = document.getElementById("chat-messages");
+    const quickReplies = document.getElementById("quick-replies");
+    const chatText = document.getElementById("chat-text");
+    const photoInput = document.getElementById("photo-input");
+    const chatBadge = document.getElementById("chat-badge");
+    const videoModal = document.getElementById("video-modal");
+    const videoModalFrame = document.getElementById("video-modal-frame");
+    const videoModalTitle = document.getElementById("video-modal-title");
+    let selectedService = "";
+    let leadShown = false;
+    let chatReady = false;
+    let questionDocCounter = 0;
+
+    const videoLibrary = [
+      {
+        title: "Про послуги та онлайн оцінку",
+        url: "https://www.youtube.com/watch?v=f1GoIz9KYIM",
+        description: "Коротко про послуги та онлайн-оцінку звернення.",
+        keys: ["онлайн", "оцін", "заяв", "послуг", "ремонт", "фарб", "покра", "рихт", "pdr", "вмят", "вм'ят"]
+      },
+      {
+        title: "Про послуги",
+        url: "https://www.youtube.com/watch?v=qn1d4VqG4M4",
+        description: "Короткий ролик про роботу кузовного центру та основні напрямки ремонту.",
+        keys: ["послуг", "сервіс", "сто", "майстер", "кузов", "ремонт", "мукач"]
+      },
+      {
+        title: "Гарантія",
+        url: "https://www.youtube.com/shorts/QRcGrW_F7dg",
+        description: "Окреме відео про офіційну гарантію на кузовні роботи та лакофарбове покриття.",
+        keys: ["гарант", "3 рок", "офіційн", "лак", "покрит"]
+      },
+      {
+        title: "Наші нагороди",
+        url: "https://www.youtube.com/watch?v=aFPb9zRlxQ8",
+        description: "Відео про нагороди та репутацію My Master.",
+        keys: ["нагород", "відгук", "репутац", "4.9", "кращий"]
+      },
+      {
+        title: "Онлайн екскурсія",
+        url: "https://www.youtube.com/watch?v=Gtgjxfff2VU",
+        description: "Ролик для тих, хто хоче побачити сервіс і зрозуміти, як усе виглядає зсередини.",
+        keys: ["екскурс", "всередин", "салон", "майстерн", "обладнан", "камера"]
+      },
+      {
+        title: "Відео по темі",
+        url: "https://www.youtube.com/watch?v=DvBDrqdP-n8",
+        description: "Додатковий ролик з прикладом роботи та сервісу.",
+        keys: ["дивитись", "ролик", "video", "відео"]
+      }
+    ];
+
+    const serviceAnswers = [
+      {
+        keys: ["фарб", "покра", "маляр", "лак", "бампер", "крило", "двер", "капот", "рихт", "шпакл"],
+        service: "Фарбування та рихтування",
+        page: "https://mymastermyk.com.ua/pokraska",
+        video: videoLibrary[0],
+        text: "Так, по фарбуванню розкажу просто. Якщо є подряпина до бази, здертий лак або деталь погнута, майстер спочатку дивиться геометрію, потім підготовку, підбір кольору, фарбування і лак. Якщо деталь тільки подряпана зверху, інколи вистачає полірування.\n\nЩоб швидко зорієнтувати майстра, напишіть: яка деталь, марка авто, рік, чи є фото і чи треба робити терміново."
+      },
+      {
+        keys: ["pdr", "вмят", "вм'ят", "вмятина", "вмятини", "без фарб", "без покра", "град", "удар двер"],
+        service: "PDR без фарбування",
+        page: "https://mymastermyk.com.ua/vydaleniavmiatyn",
+        video: videoLibrary[0],
+        text: "Якщо лак цілий, вмятину часто можна витягнути PDR без фарбування. Це хороший варіант для дверей, крила, капота або даху, коли метал не порваний і немає глибокого залому.\n\nНайкраще додайте фото зблизька і здалеку: так майстер зрозуміє, чи є доступ зсередини і чи реально зробити без фарби."
+      },
+      {
+        keys: ["полір", "полир", "рідке скло", "жидкое стекло", "скло", "подряп", "царап", "блиск", "матов"],
+        service: "Полірування та рідке скло",
+        page: "https://mymastermyk.com.ua/poliruvania",
+        video: videoLibrary[1],
+        text: "Полірування прибирає дрібну павутинку, сліди від мийок і легкі подряпини по лаку. Якщо подряпина глибока і чіпляється нігтем, її вже треба дивитися окремо: інколи потрібне локальне фарбування.\n\nПісля полірування можна нанести рідке скло, щоб кузов довше тримав блиск і легше мився."
+      },
+      {
+        keys: ["діагност перед", "огляд перед", "перед куп", "покуп", "купів", "купить", "товщином", "толщином", "перевір авто перед", "провер перед"],
+        service: "Діагностика перед купівлею",
+        page: "https://mymastermyk.com.ua/diagnostyka",
+        video: videoLibrary[1],
+        text: "Перед купівлею авто варто перевірити товщину фарби, зазори, сліди рихтування, герметик, геометрію кузова і приховані пошкодження. Особливо це важливо, якщо авто після ДТП або з аукціону.\n\nНапишіть модель, рік, де стоїть авто і коли треба огляд. Я підготую заявку майстру."
+      },
+      {
+        keys: ["сша", "америк", "usa", "аукціон", "аукцион", "copart", "iaai", "вин", "vin"],
+        service: "Ремонт авто з США",
+        page: "https://mymastermyk.com.ua/remontavtozusa",
+        video: videoLibrary[1],
+        text: "Для авто з США спочатку дивляться VIN, фото з аукціону, список пошкоджень і що вже куплено з деталей. Далі йде дефектування, підбір запчастин, кузовний ремонт, фарбування, технічні роботи, відновлення безпеки та фінальна перевірка.\n\nНайкращий наступний крок: надішліть VIN, фото авто і коротко напишіть, що вже відомо по пошкодженнях."
+      },
+      {
+        keys: ["дтп", "авар", "удар", "після дтп", "после дтп", "не на ходу", "геометр", "дефектуван"],
+        service: "Комплексний ремонт після ДТП",
+        page: "",
+        video: videoLibrary[1],
+        text: "Після ДТП важливо дивитися не тільки видимі пошкодження. Часто треба перевірити геометрію, кріплення, електроніку, систему безпеки, приховані дефекти і запчастини.\n\nЩоб не оцінювати навмання, надішліть фото авто з різних кутів, VIN, марку/модель/рік і напишіть, чи авто на ходу."
+      },
+      {
+        keys: ["локальн", "реставрац", "скол", "короз", "ірж", "ржав", "проблемн місц", "точков"],
+        service: "Локальна реставрація кузова",
+        page: "",
+        video: videoLibrary[0],
+        text: "Локальна реставрація підходить, коли є окремі сколи, подряпини, корозія або дрібні проблемні місця без потреби фарбувати великі площі.\n\nЦіль — зупинити розвиток дефекту, захистити місце і зробити авто акуратнішим. Для оцінки краще надіслати фото проблемної зони зблизька і здалеку."
+      },
+      {
+        keys: ["двигун", "двигатель", "мотор", "турбін", "турбин", "dpf", "сажов", "egr", "перегр", "охолоджен", "антифриз", "тяга", "чек двигуна", "горит чек", "check engine"],
+        service: "Ремонт двигуна та технічна діагностика",
+        page: "",
+        video: videoLibrary[1],
+        text: "По двигуну або технічних помилках спочатку потрібна діагностика. Причина може бути в механіці, турбіні, DPF, EGR, охолодженні, датчиках або електроніці.\n\nНапишіть марку, модель, рік, симптоми, які помилки горять на панелі і чи є VIN. Після цього менеджер підкаже правильний формат перевірки."
+      },
+      {
+        keys: ["планове то", "масла", "масло", "фільтр", "фильтр", "обслугов", "технічне обслугов", "кондиціон", "кондиционер", "фреон"],
+        service: "ТО та кондиціонер",
+        page: "",
+        video: videoLibrary[1],
+        text: "По ТО зазвичай дивляться масла, фільтри і регламентні роботи під конкретне авто. По кондиціонеру спочатку перевіряють тиск, герметичність системи, вакуумування і тільки тоді заправку.\n\nНапишіть марку/модель/рік, пробіг і що саме потрібно: ТО, кондиціонер погано холодить чи повністю не працює."
+      },
+      {
+        keys: ["хімчист", "химчист", "озон", "мийка двигуна", "мийка днища", "детейл", "детейлінг", "фари", "полірування фар", "керамік", "антиграв", "плівк"],
+        service: "Детейлінг та догляд",
+        page: "",
+        video: videoLibrary[1],
+        text: "По детейлінгу можна підібрати різні роботи: хімчистка салону, озонування, мийка двигуна або днища, полірування фар, захисне покриття, кераміка чи антигравійна плівка.\n\nНапишіть, що саме хочете покращити: салон, запах, фари, кузов, днище чи моторний відсік. Фото дуже допоможе."
+      },
+      {
+        keys: ["airbag", "srs", "подуш", "ремені", "ремни", "краш", "crash", "безпек", "піропатрон", "пиропатрон"],
+        service: "Системи безпеки після ДТП",
+        page: "",
+        video: videoLibrary[1],
+        text: "Системи безпеки після ДТП — це Airbag/SRS, ремені, піропатрони, блоки безпеки і crash data. Такі роботи не можна оцінювати або обіцяти автоматично без перевірки.\n\nНадішліть VIN, фото салону/торпеди, список помилок і коротко опишіть ДТП. Далі менеджер підключиться і скаже наступний крок."
+      },
+      {
+        keys: ["електрон", "електрик", "ключ", "ключі", "иммоб", "іммоб", "блок", "кодуван", "програмуван", "адаптац", "комп'ютерна діагностика", "компютерна діагностика", "компьютерная диагностика", "комп діагност", "помилки авто"],
+        service: "Електроніка, діагностика та ключі",
+        page: "",
+        video: videoLibrary[1],
+        text: "По електроніці та ключах спочатку треба зрозуміти задачу: діагностика, кодування, адаптація, блоки, іммобілайзер або виготовлення ключа.\n\nНапишіть марку, модель, рік, VIN, які помилки є і що саме не працює. Для ключів також потрібно підтвердити право власності на авто."
+      },
+      {
+        keys: ["шиномонтаж", "шини", "резина", "диск", "диски", "колес", "рихтування дисків"],
+        service: "Шини, диски та колеса",
+        page: "",
+        video: videoLibrary[1],
+        text: "По колесах можна уточнити шиномонтаж, ремонт або поклейку шин, рихтування дисків. Вартість залежить від розміру, стану і типу роботи.\n\nНапишіть розмір шин/дисків, що сталося і коли зручно приїхати."
+      },
+      {
+        keys: ["страхов", "юрид", "документи", "експертиз", "незалежн", "оцінка збит", "документи для страхової"],
+        service: "Документи, страхова та експертиза",
+        page: "",
+        video: videoLibrary[1],
+        text: "По страховій, документах або незалежній експертизі важливо не загубити деталі: дата ДТП, фото авто, документи, висновки, що вже подано і яка потрібна допомога.\n\nОпишіть ситуацію коротко і додайте фото/документи, які вже маєте. Менеджер підкаже наступний крок."
+      },
+      {
+        keys: ["комерц", "вантаж", "бус", "автопарк", "флот", "технічний супровід", "супровід авто", "комерційний транспорт"],
+        service: "Супровід комерційного транспорту",
+        page: "",
+        video: videoLibrary[1],
+        text: "Для комерційного транспорту важливо зрозуміти кількість авто, марки/моделі, пробіг, як часто вони працюють і які задачі треба закрити: ТО, ремонт, діагностика, кузовні роботи або супровід.\n\nНапишіть кількість авто, тип транспорту і що зараз найчастіше ламається або потребує контролю."
+      },
+      {
+        keys: ["продаж", "передпрод", "продати", "подготов", "підготов", "сколи", "вигляд"],
+        service: "Передпродажна підготовка",
+        page: "https://mymastermyk.com.ua/peredprodazhna",
+        video: videoLibrary[1],
+        text: "Перед продажем зазвичай роблять те, що найбільше впливає на перше враження: полірування, локальні сколи, легкі підфарбування, чистий блиск кузова. Ідея не витратити зайве, а зробити авто акуратним і чесним для покупця.\n\nНапишіть модель і що саме псує вигляд: сколи, подряпини, мутний лак чи вмятини."
+      },
+      {
+        keys: ["гарант", "3 рок", "офіційн"],
+        service: "Гарантія на кузовні роботи",
+        page: "https://mymastermyk.com.ua/",
+        video: videoLibrary[2],
+        text: "На кузовні роботи та лакофарбове покриття є гарантія до 3 років. По конкретному авто майстер уточнить тип роботи, матеріали і що саме входить у гарантійний випадок."
+      }
+    ];
+
+    function nowTime() {
+      const date = new Date();
+      return date.getHours().toString().padStart(2, "0") + ":" + date.getMinutes().toString().padStart(2, "0");
+    }
+
+    function escapeHtml(value) {
+      return value.replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[char]));
+    }
+
+    function addMessage(role, text, html = "") {
+      const node = document.createElement("div");
+      node.className = "msg " + role;
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      if (html) {
+        bubble.innerHTML = html;
+      } else {
+        bubble.textContent = text;
+      }
+      const time = document.createElement("div");
+      time.style.marginTop = "7px";
+      time.style.color = role === "user" ? "rgba(255,255,255,.78)" : "#969696";
+      time.style.fontSize = "11px";
+      time.textContent = nowTime();
+      bubble.appendChild(time);
+      node.appendChild(bubble);
+      chatMessages.appendChild(node);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function showTyping() {
+      const node = document.createElement("div");
+      node.className = "msg bot";
+      node.id = "typing";
+      node.innerHTML = '<div class="bubble"><span class="typing"><span></span><span></span><span></span></span></div>';
+      chatMessages.appendChild(node);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function hideTyping() {
+      document.getElementById("typing")?.remove();
+    }
+
+    function setQuickReplies(items) {
+      quickReplies.innerHTML = "";
+      items.forEach((item) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = item.label;
+        button.addEventListener("click", () => {
+          quickReplies.innerHTML = "";
+          if (item.service) {
+            selectedService = item.service;
+          }
+          sendText(item.text || item.label);
+        });
+        quickReplies.appendChild(button);
+      });
+    }
+
+    function initialReplyItems() {
+      return [
+        { label: "Авто з США", service: "Ремонт авто з США", text: "Цікавить ремонт авто з США під ключ" },
+        { label: "Після ДТП", service: "Комплексний ремонт після ДТП", text: "Потрібен ремонт авто після ДТП" },
+        { label: "Локальна реставрація", service: "Локальна реставрація кузова", text: "Потрібна локальна реставрація кузова" },
+        { label: "Ремонт двигуна", service: "Ремонт двигуна", text: "Потрібен ремонт або діагностика двигуна" },
+        { label: "Полірування", service: "Полірування", text: "Цікавить полірування авто" },
+        { label: "Інша послуга", service: "Інша послуга", text: "Потрібна інша послуга по авто" }
+      ];
+    }
+
+    function initialReplies() {
+      setQuickReplies(initialReplyItems());
+    }
+
+    function openChat(service = "") {
+      if (service) selectedService = service;
+      chatWindow.classList.add("open");
+      chatWindow.setAttribute("aria-hidden", "false");
+      chatBadge.style.display = "none";
+      if (window.matchMedia("(max-width: 760px)").matches) {
+        document.body.classList.add("chat-locked");
+      }
+      if (!chatReady) {
+        chatReady = true;
+        showTyping();
+        window.setTimeout(() => {
+          hideTyping();
+          addMessage("bot", "Привіт. Що потрібно зробити з авто?");
+          initialReplies();
+          if (selectedService) {
+            sendText("Мене цікавить: " + selectedService);
+          }
+        }, 450);
+      } else if (selectedService) {
+        sendText("Мене цікавить: " + selectedService);
+      }
+      window.setTimeout(() => chatText.focus(), 120);
+    }
+
+    function closeChat() {
+      chatWindow.classList.remove("open");
+      chatWindow.setAttribute("aria-hidden", "true");
+      closeVideoInAgent();
+      document.body.classList.remove("chat-locked");
+    }
+
+    function normalizeText(value) {
+      return (value || "")
+        .toString()
+        .toLowerCase()
+        .replace(/[’`]/g, "'")
+        .replace(/ё/g, "е")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function containsAny(text, keys) {
+      const source = normalizeText(text);
+      return keys.some((key) => source.includes(normalizeText(key)));
+    }
+
+    function findServiceAnswer(text) {
+      const source = normalizeText(text);
+      let bestAnswer = null;
+      let bestScore = 0;
+      serviceAnswers.forEach((answer) => {
+        const score = answer.keys.reduce((total, key) => total + (source.includes(normalizeText(key)) ? 1 : 0), 0);
+        if (score > bestScore) {
+          bestScore = score;
+          bestAnswer = answer;
+        }
+      });
+      return bestAnswer;
+    }
+
+    function findVideo(text, serviceAnswer = null) {
+      return serviceAnswer?.video || videoLibrary.find((video) => containsAny(text, video.keys)) || null;
+    }
+
+    function youtubeEmbedUrl(url) {
+      const watchMatch = url.match(/[?&]v=([^&]+)/);
+      const shortsMatch = url.match(/shorts\/([^?&/]+)/);
+      const embedMatch = url.match(/embed\/([^?&/]+)/);
+      const id = watchMatch?.[1] || shortsMatch?.[1] || embedMatch?.[1];
+      return id ? `https://www.youtube.com/embed/${id}` : url;
+    }
+
+    function videoCard(video) {
+      const embedUrl = youtubeEmbedUrl(video.url);
+      return `
+        <div class="video-card">
+          <small>Відео по темі</small>
+          <strong>${escapeHtml(video.title)}</strong>
+          <p>${escapeHtml(video.description)}</p>
+          <div class="video-frame">
+            <iframe src="${embedUrl}" title="${escapeHtml(video.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+          <button class="video-open-btn" type="button" data-video-open data-video-src="${escapeHtml(embedUrl)}" data-video-title="${escapeHtml(video.title)}">Відкрити в агенті</button>
+        </div>
+      `;
+    }
+
+    function openVideoInAgent(src, title = "Відео") {
+      videoModalTitle.textContent = title;
+      videoModalFrame.src = src;
+      videoModal.classList.add("open");
+      videoModal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeVideoInAgent() {
+      videoModal.classList.remove("open");
+      videoModal.setAttribute("aria-hidden", "true");
+      videoModalFrame.src = "";
+    }
+
+    function showVideo(video) {
+      if (!video) return;
+      addMessage("bot", "", videoCard(video));
+    }
+
+    function showVideoList(videos = videoLibrary.slice(0, 4)) {
+      const cards = videos.map(videoCard).join("");
+      addMessage("bot", "", `<div>Ось відео, які можуть допомогти:</div>${cards}`);
+    }
+
+    function isGreeting(text) {
+      return containsAny(text, ["привіт", "привет", "добрий день", "добрий вечір", "доброго", "вітаю", "здраст", "hello", "hi"]);
+    }
+
+    function isThanks(text) {
+      return containsAny(text, ["дякую", "спасиб", "супер", "ок", "окей", "добре"]);
+    }
+
+    function isAddressQuestion(text) {
+      return containsAny(text, ["адрес", "куди", "де ви", "де знаходит", "приїхати", "прийти", "локац", "геолокац", "як доїхати"]);
+    }
+
+    function isPhotoRequest(text) {
+      return containsAny(text, ["фото", "скинути фото", "додати фото", "оцінити по фото", "по фото", "сфотограф", "додати відео", "скинути відео", "надіслати відео", "відео проблеми"]);
+    }
+
+    function looksLikeAppointment(text) {
+      const source = normalizeText(text);
+      const hasVehicle = /\b(bmw|бмв|audi|ауді|mers|mercedes|мерседес|vw|volkswagen|toyota|тойота|honda|хонда|mazda|мазда|skoda|шкода|ford|форд|kia|кіа|hyundai|хюндай|nissan|ніссан|renault|рено|tesla|тесла|авто|машин)\b/.test(source) || /\b(19|20)\d{2}\b/.test(source);
+      const hasTime = containsAny(source, ["сьогодні", "завтра", "післязавтра", "понеділ", "вівтор", "серед", "четвер", "п'ят", "пят", "субот", "неділ"]) || /\b\d{1,2}[:.]\d{2}\b/.test(source);
+      return hasVehicle && hasTime;
+    }
+
+    function followUpReplies() {
+      setQuickReplies([
+        { label: "Оформити заявку", text: "Хочу залишити заявку майстру" },
+        { label: "Додати фото/відео", text: "Хочу додати фото або відео пошкодження" },
+        { label: "Терміново", text: "Терміново треба допомога з авто" },
+        { label: "Подзвонити", text: "Хочу подзвонити зараз" }
+      ]);
+    }
+
+    function contactReplies() {
+      setQuickReplies([
+        { label: "Подзвонити", text: "Подзвонити зараз" },
+        { label: "WhatsApp", text: "Відкрити WhatsApp" },
+        { label: "Адреса", text: "Куди мені потрібно буде приїхати" }
+      ]);
+    }
+
+    function makeQuestionDocument(input) {
+      const service = selectedService || "потрібно уточнити";
+      return [
+        "MY MASTER MUKACHEVO",
+        "Документ уточнення для майстра",
+        "",
+        "Запит клієнта:",
+        input || "Клієнт написав незрозумілий запит.",
+        "",
+        "Послуга:",
+        service,
+        "",
+        "Питання, які треба уточнити:",
+        "1. Яка марка, модель, рік авто і чи є VIN?",
+        "2. Що саме потрібно зробити або яка проблема з авто?",
+        "3. Є фото або відео проблеми? Додайте зблизька і здалеку.",
+        "4. Авто на ходу чи після ДТП/не заводиться?",
+        "5. Потрібно терміново чи можна записатися на зручний час?",
+        "6. Ваше ім'я і номер телефону для менеджера?",
+        "",
+        "Відповіді клієнта:",
+        ""
+      ].join("\n");
+    }
+
+    function downloadTextFile(filename, text) {
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function showQuestionDocument(input) {
+      questionDocCounter += 1;
+      const docId = "question-doc-" + questionDocCounter;
+      const baseText = makeQuestionDocument(input);
+      const html = `
+        <div>Я не до кінця зрозумів запит, тому зробив документ з питаннями для майстра. Можете відповісти прямо тут або скачати файл.</div>
+        <div class="doc-card">
+          <textarea id="${docId}" aria-label="Документ з питаннями">${escapeHtml(baseText)}</textarea>
+          <div class="doc-actions">
+            <button type="button" data-download-doc="${docId}">Скачати документ</button>
+            <button type="button" data-send-doc="${docId}">Передати майстру</button>
+          </div>
+          <small style="color:#aaa;line-height:1.45">Заповніть відповіді внизу документа, і агент підготує WhatsApp-повідомлення.</small>
+        </div>
+      `;
+      addMessage("bot", "", html);
+      document.querySelector(`[data-download-doc="${docId}"]`).addEventListener("click", () => {
+        const text = document.getElementById(docId).value;
+        downloadTextFile("mymaster-pytannya.txt", text);
+      });
+      document.querySelector(`[data-send-doc="${docId}"]`).addEventListener("click", () => {
+        const text = document.getElementById(docId).value;
+        window.localStorage.setItem("mymaster-question-document", text);
+        window.open(`https://wa.me/${business.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+      });
+    }
+
+    function buildAnswer(input) {
+      const text = normalizeText(input);
+      const found = findServiceAnswer(text);
+
+      if (containsAny(text, ["зроби документ", "створи документ", "файл з питаннями", "питання для майстра", "документ уточнення"])) {
+        return {
+          text: "Добре, зроблю короткий документ для майстра, щоб нічого не загубилось.",
+          document: true,
+          noPrompt: true
+        };
+      }
+
+      if (isPhotoRequest(text)) {
+        return {
+          text: "Так, фото або відео дуже допоможе. Натисніть кнопку з іконкою фото біля поля вводу і додайте файл. Добре, якщо буде один кадр/ролик зблизька і ще один здалеку, щоб було видно всю деталь.\n\nПісля цього я підкажу, які дані ще потрібні майстру.",
+          quick: "photo",
+          noPrompt: true
+        };
+      }
+
+      if (containsAny(text, ["відео", "ютуб", "youtube", "ролик", "дивитись"])) {
+        const video = findVideo(text, found);
+        if (video) {
+          return {
+            text: "Так, по цій темі є відео. Скидаю нижче.",
+            video,
+            noPrompt: false
+          };
+        }
+        return {
+          text: "Є кілька відео. Скидаю добірку, а якщо напишете конкретну тему, підберу найточніше.",
+          videos: videoLibrary.slice(0, 5),
+          noPrompt: true
+        };
+      }
+
+      if (found) {
+        selectedService = found.service;
+      }
+
+      if (containsAny(text, ["терміново", "срочно", "дуже треба", "сьогодні треба", "авто не на ходу"])) {
+        selectedService = selectedService || "Терміновий запит по авто";
+        return {
+          text: "Зрозумів, тоді краще швидко передати майстру. Напишіть, будь ласка, марку/модель/рік авто, що сталося, чи авто на ходу, додайте фото або відео і залиште телефон.",
+          lead: true
+        };
+      }
+
+      if (containsAny(text, ["заяв", "запис", "залишити телефон", "зв'яж", "звяз", "менеджер", "майстер зв'язався"])) {
+        return {
+          text: `Супер, оформимо заявку. Напишіть ім'я і телефон, а майстер уточнить ${selectedService ? "тему: " + selectedService : "що саме потрібно зробити з авто"}.`,
+          lead: true
+        };
+      }
+
+      if (isAddressQuestion(text)) {
+        return {
+          text: `Приїхати потрібно в My Master у Мукачеві: вул. Крилова, 103.\n\nПеред виїздом краще подзвонити ${business.phoneLabel}, щоб майстер підтвердив час і підготувався до огляду.`,
+          quick: "contact",
+          noPrompt: true
+        };
+      }
+
+      if (containsAny(text, ["номер", "контакт", "телефон", "як подзвонити"])) {
+        return {
+          text: `Контакт My Master: ${business.phoneLabel}. Можете подзвонити або написати у WhatsApp, я підготую текст заявки.`,
+          quick: "contact",
+          noPrompt: true
+        };
+      }
+
+      if (looksLikeAppointment(text)) {
+        selectedService = selectedService || "Запис на огляд авто";
+        return {
+          text: "Зрозумів: хочете по авто на конкретний день. Щоб майстер не передзвонював десять разів, треба ще 3 речі: що саме робимо з авто, чи є фото пошкодження і ваш номер телефону.\n\nМожете одразу залишити заявку тут, і я зберу все в нормальне повідомлення.",
+          lead: true
+        };
+      }
+
+      if (containsAny(text, ["ціна", "скільки", "варт", "грн", "дешев", "дорог"])) {
+        return {
+          text: `По ціні чесно: без фото, VIN, опису ситуації або огляду я не називаю навіть мінімальну суму, щоб не зорієнтувати вас неправильно. На вартість впливає стан авто, обсяг робіт, запчастини, матеріали, доступ до пошкодження і приховані дефекти.\n\n${selectedService ? "По темі " + selectedService + " " : ""}надішліть фото/відео або VIN і залиште телефон — менеджер зможе оцінити коректніше.`,
+          video: found?.video || null,
+          lead: false
+        };
+      }
+
+      if (found) {
+        return {
+          text: found.text + "\n\nЯкщо хочете, можу одразу оформити заявку для майстра.",
+          video: findVideo(text, found),
+          lead: false
+        };
+      }
+
+      if (isGreeting(text)) {
+        return {
+          text: "Привіт. Що потрібно зробити з авто?",
+          quick: "initial",
+          noPrompt: true
+        };
+      }
+
+      if (isThanks(text)) {
+        return {
+          text: "Будь ласка. Якщо хочете, можемо одразу перейти до заявки: марка авто, що пошкоджено, фото і телефон.",
+          quick: "follow",
+          noPrompt: true
+        };
+      }
+
+      return {
+        text: "Я зрозумів не все, але не буду вас ганяти по колу. Напишіть, будь ласка, одним реченням: яка машина, що саме треба зробити і коли зручно приїхати. Наприклад: «BMW 2011, фарбування бампера, хочу завтра».",
+        quick: "initial",
+        noPrompt: true
+      };
+    }
+
+    function maybeLeadPrompt() {
+      followUpReplies();
+    }
+
+    function showLeadForm() {
+      if (leadShown) return;
+      leadShown = true;
+      const service = selectedService || "Консультація по кузовних роботах";
+      const html = `
+        <div>Залиште контакти для майстра:</div>
+        <div class="lead-card">
+          <input id="lead-name" type="text" autocomplete="name" placeholder="Ваше ім'я">
+          <input id="lead-phone" type="tel" autocomplete="tel" placeholder="Телефон">
+          <button type="button" id="lead-submit">Передати заявку</button>
+          <small style="color:#aaa;line-height:1.45">Послуга: ${escapeHtml(service)}. Після натискання підготуємо WhatsApp-повідомлення.</small>
+        </div>
+      `;
+      addMessage("bot", "", html);
+      document.getElementById("lead-submit").addEventListener("click", submitLead);
+    }
+
+    function submitLead() {
+      const name = document.getElementById("lead-name").value.trim();
+      const phone = document.getElementById("lead-phone").value.trim();
+      if (!name || !phone) {
+        alert("Введіть ім'я та телефон");
+        return;
+      }
+      const service = selectedService || "Консультація по кузовних роботах";
+      const message = `Вітаю, мене звати ${name}. Телефон: ${phone}. Цікавить: ${service}. Хочу консультацію My Master.`;
+      addMessage("user", `Ім'я: ${name}\nТелефон: ${phone}\nПослуга: ${service}`);
+      addMessage("bot", `Дякую, ${name}! Заявка сформована. Можете одразу подзвонити ${business.phoneLabel} або відкрити WhatsApp з готовим текстом.`);
+      setQuickReplies([
+        { label: "WhatsApp", text: "Відкрити WhatsApp" },
+        { label: "Подзвонити", text: "Подзвонити зараз" },
+        { label: "Ще питання", text: "Маю ще питання" }
+      ]);
+      window.localStorage.setItem("mymaster-last-lead", message);
+      window.open(`https://wa.me/${business.whatsapp}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+    }
+
+    function sendText(value) {
+      const text = value.trim();
+      if (!text) return;
+      addMessage("user", text);
+      if (text.toLowerCase().includes("whatsapp")) {
+        const saved = window.localStorage.getItem("mymaster-last-lead") || "Вітаю! Хочу консультацію My Master.";
+        window.open(`https://wa.me/${business.whatsapp}?text=${encodeURIComponent(saved)}`, "_blank", "noopener");
+        return;
+      }
+      if (containsAny(text.toLowerCase(), ["подзвон", "дзвін", "зателефон"])) {
+        window.location.href = `tel:${business.phone}`;
+        return;
+      }
+      showTyping();
+      window.setTimeout(() => {
+        hideTyping();
+        const answer = buildAnswer(text);
+        addMessage("bot", answer.text);
+        if (answer.video) {
+          showVideo(answer.video);
+        }
+        if (answer.videos) {
+          showVideoList(answer.videos);
+        }
+        if (answer.lead) {
+          showLeadForm();
+        } else if (answer.document) {
+          showQuestionDocument(text);
+        } else if (answer.quick === "initial") {
+          initialReplies();
+        } else if (answer.quick === "contact") {
+          contactReplies();
+        } else if (answer.quick === "photo") {
+          setQuickReplies([
+            { label: "Оформити заявку", text: "Хочу залишити заявку майстру" },
+            { label: "Терміново", text: "Терміново треба допомога з авто" },
+            { label: "Подзвонити", text: "Хочу подзвонити зараз" }
+          ]);
+        } else if (answer.quick === "follow") {
+          followUpReplies();
+        } else if (answer.noPrompt) {
+          quickReplies.innerHTML = "";
+        } else {
+          maybeLeadPrompt();
+        }
+      }, 520);
+    }
+
+    document.querySelectorAll("[data-open-chat]").forEach((button) => {
+      button.addEventListener("click", () => openChat(button.dataset.service || ""));
+    });
+
+    document.getElementById("chat-close").addEventListener("click", closeChat);
+    document.getElementById("video-modal-close").addEventListener("click", closeVideoInAgent);
+    chatMessages.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-video-open]");
+      if (!button) return;
+      openVideoInAgent(button.dataset.videoSrc, button.dataset.videoTitle || "Відео");
+    });
+
+    document.getElementById("send-button").addEventListener("click", () => {
+      const text = chatText.value;
+      chatText.value = "";
+      chatText.style.height = "auto";
+      sendText(text);
+    });
+
+    chatText.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        document.getElementById("send-button").click();
+      }
+    });
+
+    chatText.addEventListener("input", () => {
+      chatText.style.height = "auto";
+      chatText.style.height = Math.min(chatText.scrollHeight, 112) + "px";
+    });
+
+    document.getElementById("photo-button").addEventListener("click", () => photoInput.click());
+
+    photoInput.addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const isVideo = file.type.startsWith("video/");
+        const preview = isVideo
+          ? `<video class="photo-preview video-preview" src="${reader.result}" controls playsinline aria-label="Відео проблеми авто"></video>`
+          : `<img class="photo-preview" src="${reader.result}" alt="Фото пошкодження авто">`;
+        addMessage("user", "", preview);
+        selectedService = selectedService || (isVideo ? "Оцінка пошкодження по відео" : "Оцінка пошкодження по фото");
+        showTyping();
+        window.setTimeout(() => {
+          hideTyping();
+          addMessage("bot", `${isVideo ? "Відео" : "Фото"} отримав. У статичній версії я не роблю справжній аналіз зображення, але можу зібрати питання для майстра: яка деталь, глибина пошкодження, чи здертий лак, чи авто на ходу і чи є VIN. Найкраще залишити телефон, щоб майстер оцінив матеріали точно.`);
+          showLeadForm();
+        }, 650);
+      };
+      reader.readAsDataURL(file);
+      photoInput.value = "";
+    });
+
+    document.getElementById("page-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = document.getElementById("page-name").value.trim();
+      const phone = document.getElementById("page-phone").value.trim();
+      const message = document.getElementById("page-message").value.trim() || "Потрібна консультація по кузовних роботах";
+      if (!name || !phone) return;
+      const text = `Вітаю, мене звати ${name}. Телефон: ${phone}. ${message}`;
+      document.getElementById("page-form-note").innerHTML = `Заявка готова. <a href="https://wa.me/${business.whatsapp}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener noreferrer">Відкрити WhatsApp</a> або <a href="tel:${business.phone}">подзвонити</a>.`;
+      window.localStorage.setItem("mymaster-last-lead", text);
+    });
+
+    window.setTimeout(() => {
+      if (!chatWindow.classList.contains("open")) {
+        chatBadge.textContent = "Напишіть AI-агенту про покраску";
+      }
+    }, 2800);
+  </script>
+</body>
+</html>
